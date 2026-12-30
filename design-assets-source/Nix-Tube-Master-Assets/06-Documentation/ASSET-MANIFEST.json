@@ -1,0 +1,167 @@
+{
+  "package": "Nix-Tube Master Assets",
+  "brand": "Nix-Tube",
+  "app_label": "Nix",
+  "master_symbol": "01-Identity/Master-Symbol/Nix-Tube-Master-Symbol.svg",
+  "icon_count": 31,
+  "screenshot_assets_excluded": true,
+  "icon_slots": [
+    {
+      "number": "01",
+      "label": "Flow Red",
+      "android_alias": "IconFlowRed"
+    },
+    {
+      "number": "02",
+      "label": "Flow Light",
+      "android_alias": "IconFlowLight"
+    },
+    {
+      "number": "03",
+      "label": "Flow Play",
+      "android_alias": "IconFlowPlay"
+    },
+    {
+      "number": "04",
+      "label": "AMOLED Dark",
+      "android_alias": "IconAmoled"
+    },
+    {
+      "number": "05",
+      "label": "Monochrome",
+      "android_alias": "IconMonochrome"
+    },
+    {
+      "number": "06",
+      "label": "Ghost",
+      "android_alias": "IconGhost"
+    },
+    {
+      "number": "07",
+      "label": "Material You",
+      "android_alias": "IconDynamic"
+    },
+    {
+      "number": "08",
+      "label": "Material Sky",
+      "android_alias": "IconMaterialSky"
+    },
+    {
+      "number": "09",
+      "label": "Material Mint",
+      "android_alias": "IconMaterialMint"
+    },
+    {
+      "number": "10",
+      "label": "Scallop",
+      "android_alias": "IconExpressiveScallop"
+    },
+    {
+      "number": "11",
+      "label": "Segmented F",
+      "android_alias": "IconExpressiveSegmented"
+    },
+    {
+      "number": "12",
+      "label": "Sunny Play",
+      "android_alias": "IconExpressivePlay"
+    },
+    {
+      "number": "13",
+      "label": "Sky Clover",
+      "android_alias": "IconExpressiveSky"
+    },
+    {
+      "number": "14",
+      "label": "Mint Flower",
+      "android_alias": "IconExpressiveMint"
+    },
+    {
+      "number": "15",
+      "label": "Night Cookie",
+      "android_alias": "IconExpressiveCookie"
+    },
+    {
+      "number": "16",
+      "label": "Oval",
+      "android_alias": "IconExpressiveOval"
+    },
+    {
+      "number": "17",
+      "label": "Pill",
+      "android_alias": "IconExpressivePill"
+    },
+    {
+      "number": "18",
+      "label": "Clapper",
+      "android_alias": "IconArtClapper"
+    },
+    {
+      "number": "19",
+      "label": "Clapper Dark",
+      "android_alias": "IconArtClapperDark"
+    },
+    {
+      "number": "20",
+      "label": "Neon",
+      "android_alias": "IconArtNeon"
+    },
+    {
+      "number": "21",
+      "label": "Aurora",
+      "android_alias": "IconArtAurora"
+    },
+    {
+      "number": "22",
+      "label": "Mallow",
+      "android_alias": "IconArtMallow"
+    },
+    {
+      "number": "23",
+      "label": "Wafer",
+      "android_alias": "IconArtWafer"
+    },
+    {
+      "number": "24",
+      "label": "Baklava",
+      "android_alias": "IconArtBaklava"
+    },
+    {
+      "number": "25",
+      "label": "Gummy",
+      "android_alias": "IconArtGummy"
+    },
+    {
+      "number": "26",
+      "label": "Donut",
+      "android_alias": "IconArtDonut"
+    },
+    {
+      "number": "27",
+      "label": "Candy Cane",
+      "android_alias": "IconArtCandyCane"
+    },
+    {
+      "number": "28",
+      "label": "Telly",
+      "android_alias": "IconArtTelly"
+    },
+    {
+      "number": "29",
+      "label": "Mixtape",
+      "android_alias": "IconArtMixtape"
+    },
+    {
+      "number": "30",
+      "label": "Bauhaus",
+      "android_alias": "IconArtBauhaus"
+    },
+    {
+      "number": "31",
+      "label": "Tide",
+      "android_alias": "IconArtTide"
+    }
+  ],
+  "notes": "Icon artwork is a first family derivation from the master symbol and should be checked in Android launcher masks before replacing source resources.",
+  "master_revision": "Corrected bold filled-ribbon geometry based on the user's second uploaded reference image."
+}

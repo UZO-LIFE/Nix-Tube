@@ -1,0 +1,14 @@
+{
+  "brand": "Nix-Tube",
+  "installed_app_name": "Nix",
+  "palette": {
+    "nix_red": "#F20D19",
+    "near_black": "#080808",
+    "white": "#FFFFFF",
+    "graphite": "#242428",
+    "muted_gray": "#A1A1AA",
+    "surface": "#171719"
+  },
+  "direction": "Hybrid: flat master identity, Material You-inspired adaptations for Android variants.",
+  "symbol": "Continuous red ribbon N with a white play triangle outlined in near-black, overlaid on the diagonal."
+}
