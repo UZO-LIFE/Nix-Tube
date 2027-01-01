@@ -1,0 +1,282 @@
+name: Nix-Tube Production Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag matching the app version (for example v3.0.5)
+        required: true
+        type: string
+
+concurrency:
+  group: production-release-${{ inputs.tag }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    name: Build and publish signed release APKs
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: write
+
+    steps:
+      - name: Require Work branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "${GITHUB_REF:-}" != "refs/heads/Work" ]]; then
+            echo "::error::Production releases must be dispatched from the Work branch."
+            exit 1
+          fi
+
+      - name: Checkout source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Validate release tag and read app metadata
+        id: release_metadata
+        shell: bash
+        env:
+          TAG_NAME: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+
+          mapfile -t app_ids < <(sed -nE 's/^[[:space:]]*applicationId[[:space:]]*=[[:space:]]*"([^"]+)".*/\1/p' app/build.gradle.kts)
+          mapfile -t version_codes < <(sed -nE 's/^[[:space:]]*versionCode[[:space:]]*=[[:space:]]*([0-9]+).*/\1/p' app/build.gradle.kts)
+          mapfile -t version_names < <(sed -nE 's/^[[:space:]]*versionName[[:space:]]*=[[:space:]]*"([^"]+)".*/\1/p' app/build.gradle.kts)
+
+          if (( ${#app_ids[@]} != 1 || ${#version_codes[@]} != 1 || ${#version_names[@]} != 1 )); then
+            echo "::error::Could not determine a unique application ID and version from app/build.gradle.kts."
+            exit 1
+          fi
+
+          app_id="${app_ids[0]}"
+          version_code="${version_codes[0]}"
+          version_name="${version_names[0]}"
+          if [[ ! "$TAG_NAME" =~ ^v[0-9]+(\.[0-9]+){2}$ ]] || [ "$TAG_NAME" != "v$version_name" ]; then
+            echo "::error::The release tag must be v$version_name to match the configured app version."
+            exit 1
+          fi
+
+          set +e
+          git ls-remote --exit-code --tags origin "refs/tags/$TAG_NAME" >/dev/null 2>&1
+          tag_status=$?
+          set -e
+          if [ "$tag_status" -eq 0 ]; then
+            echo "::error::Release tag $TAG_NAME already exists; refusing to overwrite it."
+            exit 1
+          elif [ "$tag_status" -ne 2 ]; then
+            echo "::error::Could not verify whether release tag $TAG_NAME already exists."
+            exit 1
+          fi
+
+          {
+            echo "tag_name=$TAG_NAME"
+            echo "application_id=$app_id"
+            echo "version_code=$version_code"
+            echo "version_name=$version_name"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+
+      - name: Use CI Gradle properties
+        run: mkdir -p ~/.gradle && cp .github/ci-gradle.properties ~/.gradle/gradle.properties
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6
+
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
+
+      - name: Build and validate signed release APKs
+        shell: bash
+        env:
+          RELEASE_KEYSTORE_BASE64: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          EXPECTED_APP_ID: ${{ steps.release_metadata.outputs.application_id }}
+          EXPECTED_VERSION_CODE: ${{ steps.release_metadata.outputs.version_code }}
+          EXPECTED_VERSION_NAME: ${{ steps.release_metadata.outputs.version_name }}
+        run: |
+          set -euo pipefail
+          set +x
+          umask 077
+
+          keystore="release.keystore"
+          if [ -e "$keystore" ]; then
+            echo "::error::Refusing to overwrite an existing release.keystore."
+            exit 1
+          fi
+          trap 'rm -f -- "$keystore"' EXIT
+          trap 'exit 1' HUP INT TERM
+
+          if [ -z "$RELEASE_KEYSTORE_BASE64" ] || [ -z "$STORE_PASSWORD" ] || [ -z "$KEY_ALIAS" ] || [ -z "$KEY_PASSWORD" ]; then
+            echo "::error::One or more required Android signing secrets are missing."
+            exit 1
+          fi
+
+          printf '%s' "$RELEASE_KEYSTORE_BASE64" | base64 --decode > "$keystore"
+          unset RELEASE_KEYSTORE_BASE64
+          if [ ! -s "$keystore" ]; then
+            echo "::error::The decoded release keystore is missing or empty."
+            exit 1
+          fi
+
+          entry_details="$(keytool -list -v -keystore "$keystore" -storepass:env STORE_PASSWORD -alias "$KEY_ALIAS" 2>/dev/null)" || {
+            echo "::error::The release keystore, store password, or key alias is invalid."
+            exit 1
+          }
+          if ! grep -Fq 'Entry type: PrivateKeyEntry' <<< "$entry_details"; then
+            echo "::error::The configured keystore alias is not a private key entry."
+            exit 1
+          fi
+          unset entry_details
+
+          expected_certificate="$(keytool -exportcert -keystore "$keystore" -storepass:env STORE_PASSWORD -alias "$KEY_ALIAS" 2>/dev/null | sha256sum | awk '{print tolower($1)}')"
+          if [[ ! "$expected_certificate" =~ ^[0-9a-f]{64}$ ]]; then
+            echo "::error::Could not derive the signing certificate fingerprint from the release keystore."
+            exit 1
+          fi
+
+          ./gradlew :app:assembleGithubRelease :app:assembleFossRelease \
+            --no-parallel --max-workers=1 --no-build-cache --no-configuration-cache --stacktrace \
+            -Dorg.gradle.jvmargs="-Xmx4g -XX:MaxMetaspaceSize=1g -Dfile.encoding=UTF-8" \
+            -Pkotlin.daemon.jvmargs="-Xmx7g -XX:MaxMetaspaceSize=1g"
+
+          shopt -s nullglob
+          github_apks=(app/build/outputs/apk/github/release/*.apk)
+          foss_apks=(app/build/outputs/apk/foss/release/*.apk)
+          if (( ${#github_apks[@]} == 0 || ${#foss_apks[@]} == 0 )); then
+            echo "::error::GitHub or FOSS release APK outputs are missing."
+            exit 1
+          fi
+
+          sdk_root="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-}}"
+          if [ -z "$sdk_root" ] || [ ! -d "$sdk_root/build-tools" ]; then
+            echo "::error::Android SDK build-tools directory was not found."
+            exit 1
+          fi
+
+          aapt2="$(find "$sdk_root/build-tools" -type f -name aapt2 | sort -V | tail -n 1)"
+          apksigner="$(find "$sdk_root/build-tools" -type f -name apksigner | sort -V | tail -n 1)"
+          if [ -z "$aapt2" ] || [ -z "$apksigner" ]; then
+            echo "::error::aapt2 and apksigner must be available under Android SDK build-tools."
+            exit 1
+          fi
+
+          mkdir -p release-assets
+          validate_apks() {
+            local flavor="$1"
+            shift
+            local universal_count=0
+
+            for apk in "$@"; do
+              if [ ! -s "$apk" ]; then
+                echo "::error::An APK is missing or empty."
+                return 1
+              fi
+
+              local badging pkg_line pkg code version base signature_info actual_certificate asset_name abi
+              badging="$("$aapt2" dump badging "$apk")"
+              pkg_line="$(grep -m1 '^package: ' <<< "$badging" || true)"
+              pkg="$(sed -n "s/^package: name='\([^']*\)'.*/\1/p" <<< "$pkg_line")"
+              code="$(sed -n "s/.*versionCode='\([^']*\)'.*/\1/p" <<< "$pkg_line")"
+              version="$(sed -n "s/.*versionName='\([^']*\)'.*/\1/p" <<< "$pkg_line")"
+              base="$(basename "$apk")"
+
+              if [ "$pkg" != "$EXPECTED_APP_ID" ] || [ "$code" != "$EXPECTED_VERSION_CODE" ] || [ "$version" != "$EXPECTED_VERSION_NAME" ]; then
+                echo "::error::$base has unexpected application ID or version metadata."
+                return 1
+              fi
+              if grep -qx 'application-debuggable' <<< "$badging"; then
+                echo "::error::$base is marked debuggable and cannot be published as a production APK."
+                return 1
+              fi
+
+              if ! signature_info="$("$apksigner" verify --print-certs "$apk" 2>/dev/null)"; then
+                echo "::error::$base does not have a valid APK signature."
+                return 1
+              fi
+              if ! actual_certificate="$(awk -F': ' '/Signer #[0-9]+ certificate SHA-256 digest:/ { digest=tolower($2); gsub(/:/, "", digest); count++ } END { if (count != 1) exit 1; print digest }' <<< "$signature_info")"; then
+                echo "::error::Could not identify a unique signing certificate in $base."
+                return 1
+              fi
+              unset signature_info
+              if [ "$actual_certificate" != "$expected_certificate" ]; then
+                echo "::error::$base is signed with a certificate that does not match the release keystore."
+                return 1
+              fi
+
+              if [[ "$base" == *universal*.apk ]]; then
+                universal_count=$((universal_count + 1))
+                if [ "$flavor" = "github" ]; then
+                  asset_name="flow.apk"
+                else
+                  asset_name="flow-foss.apk"
+                fi
+              elif [[ "$base" =~ (armeabi-v7a|arm64-v8a|x86_64|x86) ]]; then
+                abi="${BASH_REMATCH[1]}"
+                if [ "$flavor" = "github" ]; then
+                  asset_name="flow-$abi.apk"
+                else
+                  asset_name="flow-foss-$abi.apk"
+                fi
+              else
+                echo "::error::Could not identify a supported ABI in $base."
+                return 1
+              fi
+
+              cp "$apk" "release-assets/$asset_name"
+              (cd release-assets && sha256sum "$asset_name" > "$asset_name.sha256")
+            done
+
+            if [ "$universal_count" -ne 1 ]; then
+              echo "::error::Expected exactly one universal $flavor APK, found $universal_count."
+              return 1
+            fi
+          }
+
+          validate_apks github "${github_apks[@]}"
+          validate_apks foss "${foss_apks[@]}"
+          echo "Both release variants passed metadata and signing-certificate verification."
+
+      - name: Publish GitHub Release assets
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG_NAME: ${{ steps.release_metadata.outputs.tag_name }}
+        run: |
+          set -euo pipefail
+
+          set +e
+          git ls-remote --exit-code --tags origin "refs/tags/$TAG_NAME" >/dev/null 2>&1
+          tag_status=$?
+          set -e
+          if [ "$tag_status" -eq 0 ]; then
+            echo "::error::Release tag $TAG_NAME now exists; refusing to publish."
+            exit 1
+          elif [ "$tag_status" -ne 2 ]; then
+            echo "::error::Could not re-verify whether release tag $TAG_NAME exists."
+            exit 1
+          fi
+
+          shopt -s nullglob
+          assets=(release-assets/*)
+          if (( ${#assets[@]} == 0 )); then
+            echo "::error::No validated release assets are available."
+            exit 1
+          fi
+
+          gh release create "$TAG_NAME" "${assets[@]}" \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" \
+            --title "Nix-Tube $TAG_NAME" \
+            --notes "Nix-Tube $TAG_NAME production Android release."
