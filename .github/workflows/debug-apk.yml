@@ -1,0 +1,131 @@
+name: Android Debug APKs
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-debug-apks:
+    name: Build and validate debug APKs
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+
+      - name: Use CI Gradle properties
+        run: mkdir -p ~/.gradle && cp .github/ci-gradle.properties ~/.gradle/gradle.properties
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6
+
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
+
+      - name: Build GitHub and FOSS debug APKs
+        run: >
+          ./gradlew :app:assembleGithubDebug :app:assembleFossDebug
+          --build-cache --stacktrace
+
+      - name: Validate debug APKs
+        shell: bash
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+
+          expected_pkg="io.github.uzolife.nix_tube.debug"
+          expected_code="20"
+          expected_name="3.0.5-debug"
+
+          sdk_root="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-}}"
+          if [ -z "$sdk_root" ] || [ ! -d "$sdk_root/build-tools" ]; then
+            echo "::error::Android SDK build-tools directory was not found (ANDROID_SDK_ROOT/ANDROID_HOME unset)."
+            exit 1
+          fi
+
+          aapt2=$(find "$sdk_root/build-tools" -name aapt2 -type f | sort -V | tail -1 || true)
+          apksigner=$(find "$sdk_root/build-tools" -name apksigner -type f | sort -V | tail -1 || true)
+          if [ -z "$aapt2" ] || [ -z "$apksigner" ]; then
+            echo "::error::aapt2 and apksigner must be available under $sdk_root/build-tools."
+            exit 1
+          fi
+
+          github_apks=(app/build/outputs/apk/github/debug/*.apk)
+          foss_apks=(app/build/outputs/apk/foss/debug/*.apk)
+          if (( ${#github_apks[@]} == 0 || ${#foss_apks[@]} == 0 )); then
+            echo "::error::GitHub or FOSS debug APK outputs are missing."
+            exit 1
+          fi
+
+          {
+            echo "## Android Debug APKs"
+            echo
+            echo "Both flavors use Android's standard debug signing. Artifacts include the universal APK and ABI-specific APKs."
+            echo
+            echo "| Variant | APK | Size | Package | Version | Signature |"
+            echo "|---|---|---:|---|---|---|"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+          validate_apks() {
+            local variant="$1"
+            shift
+            local apk
+            for apk in "$@"; do
+              if [ ! -s "$apk" ]; then
+                echo "::error::APK is missing or empty: $apk"
+                return 1
+              fi
+
+              local base badging pkg_line pkg code version bytes size
+              base="$(basename "$apk")"
+              badging=$("$aapt2" dump badging "$apk")
+              pkg_line=$(printf '%s\n' "$badging" | grep -m1 '^package: ' || true)
+              pkg=$(printf '%s\n' "$pkg_line" | sed -n "s/^package: name='\([^']*\)'.*/\1/p")
+              code=$(printf '%s\n' "$pkg_line" | sed -n "s/.*versionCode='\([^']*\)'.*/\1/p")
+              version=$(printf '%s\n' "$pkg_line" | sed -n "s/.*versionName='\([^']*\)'.*/\1/p")
+
+              if [ "$pkg" != "$expected_pkg" ] || [ "$code" != "$expected_code" ] || [ "$version" != "$expected_name" ]; then
+                echo "::error::$base metadata mismatch: got pkg='$pkg' code='$code' name='$version'."
+                return 1
+              fi
+              if ! "$apksigner" verify --print-certs "$apk" >/dev/null; then
+                echo "::error::$base does not have a valid APK signature."
+                return 1
+              fi
+
+              bytes=$(stat --format='%s' "$apk")
+              size=$(awk -v b="$bytes" 'BEGIN { printf "%.2f MiB", b / 1048576 }')
+              printf '| %s | `%s` | %s | `%s` | `%s` (`%s`) | Valid |\n' \
+                "$variant" "$base" "$size" "$pkg" "$version" "$code" >> "$GITHUB_STEP_SUMMARY"
+            done
+          }
+
+          validate_apks "GitHub Debug" "${github_apks[@]}"
+          validate_apks "FOSS Debug" "${foss_apks[@]}"
+
+      - name: Upload GitHub Debug APKs
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: nix-tube-github-debug-apks
+          path: app/build/outputs/apk/github/debug/*.apk
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
+
+      - name: Upload FOSS Debug APKs
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: nix-tube-foss-debug-apks
+          path: app/build/outputs/apk/foss/debug/*.apk
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
