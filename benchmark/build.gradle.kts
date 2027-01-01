@@ -6,7 +6,7 @@ plugins {
 }
 
 android {
-    namespace = "io.github.aedev.flow.benchmark"
+    namespace = "io.github.uzolife.nix_tube.benchmark"
     compileSdk = 37
 
     compileOptions {

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Flow</string>
+    <string name="app_name">Nix-Tube</string>
     <string name="subscriptions_search_placeholder">Feliratkozások keresése...</string>
     <string name="subscriptions_sort_label">Csatornák rendezése</string>
     <string name="subscriptions_sort_default">Alapértelmezett</string>
@@ -413,7 +413,7 @@
     <string name="channel_links">Linkek</string>
     <string name="artist">Művész</string>
     <string name="playlist">Lejátszási lista elemre</string>
-    <string name="app_name_uppercase">FLOW</string>
+    <string name="app_name_uppercase">NIX-TUBE</string>
     <string name="notification_badge_9_plus">9+</string>
     <string name="personalized_feed">Az Ön személyre szabott hírcsatornája</string>
     <plurals name="videos_curated_template">
@@ -1811,9 +1811,9 @@
     <string name="about_creator">Teremtő</string>
     <string name="about_creator_name">A-EDev</string>
     <string name="about_website">Weboldal</string>
-    <string name="about_website_address">flow-tube.org</string>
+    <string name="about_website_address">flow-tube.org (upstream Flow)</string>
     <string name="about_reddit">Reddit</string>
-    <string name="about_reddit_subtitle">r/Flow_Official</string>
+    <string name="about_reddit_subtitle">r/Flow_Official (upstream Flow)</string>
     <string name="github_subtitle">Forráskód és problémák</string>
     <string name="newpipe_extractor_title">NewPipe Extractor</string>
     <string name="newpipe_extractor_subtitle">Magkivonat könyvtár</string>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Flow</string>
+    <string name="app_name">Nix-Tube</string>
     <string name="subscribers_count_template">%1$s subskrybentów</string>
     <string name="error_yt_music_premium_hint">Ten utwór jest dostępny tylko dla subskrybentów YouTube Music Premium.</string>
     <string name="support_flow_dev_desc">Jeśli uważasz, że Flow jest przydatny i chcesz wesprzeć jego rozwój, możesz wesprzeć go na Open Collective lub Patreonie lub przekazać darowiznę za pośrednictwem poniższych adresów. Twoje wsparcie pomoże utrzymać projekt przy życiu!</string>
@@ -247,7 +247,7 @@
     <string name="chapters">Sekcje</string>
     <string name="artist">Artysta</string>
     <string name="playlist">Playlista</string>
-    <string name="app_name_uppercase">FLOW</string>
+    <string name="app_name_uppercase">NIX-TUBE</string>
     <string name="notification_badge_9_plus">9+</string>
     <string name="personalized_feed">Twoja spersonalizowana zawartość</string>
     <string name="import_newpipe_backup">Importuj kopię zapasową z NewPipe</string>
@@ -1347,7 +1347,7 @@
     <string name="subtitle_bold_text">Pogrubiony Tekst</string>
     <string name="subtitle_reset_default">Przywróć Domyślne</string>
     <string name="done">Gotowe</string>
-    <string name="about_reddit_subtitle">r/Flow_Official</string>
+    <string name="about_reddit_subtitle">r/Flow_Official (upstream Flow)</string>
     <string name="off">Wyłącz</string>
     <string name="cast_to_tv">Prześlij na TV</string>
     <string name="loop_video">Zapętl Film</string>
@@ -1614,7 +1614,7 @@
     <string name="location_manual_hint">/storage/emulated/0/…</string>
     <string name="location_badge_active">Aktywny</string>
     <string name="about_creator_name">A-EDev</string>
-    <string name="about_website_address">flow.aedev.me</string>
+    <string name="about_website_address">flow-tube.org (upstream Flow)</string>
     <string name="about_reddit">Reddit</string>
     <string name="about_license_name">GNU GPL v3</string>
     <string name="section_device">Urządzenie</string>

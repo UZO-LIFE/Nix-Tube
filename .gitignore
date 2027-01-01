@@ -52,3 +52,12 @@ Flow-desktop/
 
 # macOS Finder metadata
 .DS_Store
+
+# AI Studio temporary artifacts and local recovery archives
+.aistudio/
+*.tar.gz
+
+# Python cache and local environment files
+__pycache__/
+*.pyc
+.env

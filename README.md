@@ -1,47 +1,36 @@
 <div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://assets.flow-tube.org/v1/banners/flow-android-dark.svg">
-    <img alt="Flow. Privacy-first YouTube and YouTube Music for Android, with recommendations that stay on your phone." src="https://assets.flow-tube.org/v1/banners/flow-android-light.svg" width="100%">
-  </picture>
 
-  <h3>A privacy-respecting YouTube and YouTube Music client for Android with a local recommendation engine.</h3>
+  <img alt="Nix-Tube — Your video experience. Reimagined." src="Assets/branding/nix-tube-readme-banner.png" width="100%">
+
+  <h3>Nix-Tube (launcher label: <strong>Nix</strong>) — a privacy-respecting YouTube and YouTube Music client for Android with a local recommendation engine.</h3>
 
   <p>
-  <a href="https://github.com/Flow-Tube/Flow/releases/latest"><picture><source media="(prefers-color-scheme: dark)" srcset="https://assets.flow-tube.org/v1/badges/pill/get-github-dark.svg"><img alt="Get it on GitHub" src="https://assets.flow-tube.org/v1/badges/pill/get-github-light.svg" height="60"></picture></a>
-  <a href="https://apt.izzysoft.de/packages/io.github.aedev.flow"><picture><source media="(prefers-color-scheme: dark)" srcset="https://assets.flow-tube.org/v1/badges/pill/get-izzyondroid-dark.svg"><img alt="Get it on IzzyOnDroid" src="https://assets.flow-tube.org/v1/badges/pill/get-izzyondroid-light.svg" height="60"></picture></a>
-  <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/Flow-Tube/Flow/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://assets.flow-tube.org/v1/badges/pill/get-obtainium-dark.svg"><img alt="Get it on Obtainium" src="https://assets.flow-tube.org/v1/badges/pill/get-obtainium-light.svg" height="60"></picture></a>
-  <a href="https://github.com/Flow-Tube/Flow/releases/tag/nightly"><picture><source media="(prefers-color-scheme: dark)" srcset="https://assets.flow-tube.org/v1/badges/pill/get-nightly-dark.svg"><img alt="Try the Nightly build" src="https://assets.flow-tube.org/v1/badges/pill/get-nightly-light.svg" height="60"></picture></a>
-  </p>
-  <p>
-  <picture><source media="(prefers-color-scheme: dark)" srcset="https://assets.flow-tube.org/v1/badges/split/android-dark.svg"><img alt="Android 8.0+" src="https://assets.flow-tube.org/v1/badges/split/android-light.svg" height="32"></picture>
-  <a href="https://github.com/Flow-Tube/Flow/releases/latest"><picture><source media="(prefers-color-scheme: dark)" srcset="https://assets.flow-tube.org/v1/badges/split/release-dark.svg"><img alt="Latest release" src="https://assets.flow-tube.org/v1/badges/split/release-light.svg" height="32"></picture></a>
-  <a href="https://github.com/Flow-Tube/Flow/releases"><picture><source media="(prefers-color-scheme: dark)" srcset="https://assets.flow-tube.org/v1/badges/split/downloads-dark.svg"><img alt="Downloads" src="https://assets.flow-tube.org/v1/badges/split/downloads-light.svg" height="32"></picture></a>
-  <a href="License"><picture><source media="(prefers-color-scheme: dark)" srcset="https://assets.flow-tube.org/v1/badges/split/license-dark.svg"><img alt="License: GPL-3.0" src="https://assets.flow-tube.org/v1/badges/split/license-light.svg" height="32"></picture></a>
-  <a href="#cert"><picture><source media="(prefers-color-scheme: dark)" srcset="https://assets.flow-tube.org/v1/badges/split/signed-dark.svg"><img alt="Signed: SHA-256 certificate" src="https://assets.flow-tube.org/v1/badges/split/signed-light.svg" height="32"></picture></a>
-  <a href="https://opencollective.com/flow-tube"><picture><source media="(prefers-color-scheme: dark)" srcset="https://assets.flow-tube.org/v1/badges/split/opencollective-dark.svg"><img alt="Open Collective backers" src="https://assets.flow-tube.org/v1/badges/split/opencollective-light.svg" height="32"></picture></a>
+    <a href="https://github.com/UZO-LIFE/Nix-Tube/releases/latest"><b>Latest Release</b></a> ·
+    <a href="https://github.com/UZO-LIFE/Nix-Tube/releases"><b>Downloads</b></a> ·
+    <a href="License"><b>License: GPL-3.0</b></a> ·
+    <a href="#acknowledgments"><b>Upstream Attribution</b></a>
   </p>
 
   <p>
-    Flow is a YouTube client built with Jetpack Compose and Material 3.<br>
+    Nix-Tube is built with Jetpack Compose and Material 3 (forked from <a href="https://github.com/Flow-Tube/Flow">Flow</a>).<br>
     It includes FlowNeuro, a recommendation engine that runs entirely on your device — no accounts, no tracking, no data leaves your phone.
   </p>
-  
-  <p>
-    <a href="https://github.com/Flow-Tube/Flow/releases"><b>Download APK</b></a> · 
-    <a href="https://github.com/Flow-Tube/Flow/wiki"><b>Documentation</b></a> · 
-    <a href="https://www.reddit.com/r/Flow_Official/"><b>Subreddit</b></a> · 
-    <a href="#support--donations"><b>Donate</b></a> .
-    <a href="#translate"><b>Translations</b></a>
-  </p>
+
 </div>
+
+<p align="center">
+  <img alt="Personalise your experience" src="Assets/branding/feature-01.png" width="32%">
+  <img alt="Explore video and music" src="Assets/branding/feature-02.png" width="32%">
+  <img alt="Make it yours" src="Assets/branding/feature-03.png" width="32%">
+</p>
 
 ---
 
-## Why Flow?
+## Why Nix-Tube?
 
 Most open-source YouTube clients give you playback but no way to discover new content. You either use the official app and get tracked, or you use an alternative and lose recommendations entirely.
 
-Flow gives you both. The recommendation engine learns what you like by analyzing your watch behavior locally. It never leaves your devices. You can inspect everything it knows about you, adjust it, or wipe it at any time.
+Nix-Tube gives you both. The local recommendation engine learns what you like by analyzing your watch behavior on your device. It never leaves your phone. You can inspect everything it knows about you, adjust it, or wipe it at any time.
 
 ---
 
@@ -93,16 +82,19 @@ Flow gives you both. The recommendation engine learns what you like by analyzing
 - No Google account required
 - No ads, analytics, or tracking
 - All data stored locally on your device
-- Import subscriptions and history from NewPipe
+- Import subscriptions and history from NewPipe, LibreTube, YouTube, and Flow backups
 - Export or delete everything at any time
 
 ### Appearance
-- 11 themes: Light, Dark, OLED Black, Ocean Blue, Forest Green, Sunset Orange, Purple Nebula, Midnight Black, Rose Gold, Arctic Ice, Crimson Red
+- Multiple Material 3 themes including Light, Dark, and OLED Black
+- 31 selectable Nix-Tube launcher icons with adaptive and themed monochrome support
 - Built entirely with Jetpack Compose and Material 3
 
 ---
 
 ## Screenshots
+
+> The screenshots below are preserved from the upstream Flow project until fresh screenshots are captured from a built Nix-Tube APK.
 
 <div align="center">
   <table>
@@ -140,65 +132,37 @@ Flow gives you both. The recommendation engine learns what you like by analyzing
 </div>
 
 ---
-## Download
 
-### Stable Release
+## Download & Project Details
 
-<div align="center">
-  <a href="https://github.com/Flow-Tube/Flow/releases/latest"><picture><source media="(prefers-color-scheme: dark)" srcset="https://assets.flow-tube.org/v1/badges/pill/get-github-dark.svg"><img alt="Get it on GitHub" src="https://assets.flow-tube.org/v1/badges/pill/get-github-light.svg" height="60"></picture></a>
-  <a href="https://apt.izzysoft.de/packages/io.github.aedev.flow"><picture><source media="(prefers-color-scheme: dark)" srcset="https://assets.flow-tube.org/v1/badges/pill/get-izzyondroid-dark.svg"><img alt="Get it on IzzyOnDroid" src="https://assets.flow-tube.org/v1/badges/pill/get-izzyondroid-light.svg" height="60"></picture></a>
-  <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/Flow-Tube/Flow/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://assets.flow-tube.org/v1/badges/pill/get-obtainium-dark.svg"><img alt="Get it on Obtainium" src="https://assets.flow-tube.org/v1/badges/pill/get-obtainium-light.svg" height="60"></picture></a>
-</div>
+- **Application ID:** `io.github.uzolife.nix_tube`
+- **Version:** `3.0.5` (`versionCode` `20`)
+- **Minimum Requirement:** Android 8.0+ (API 26)
+- **Installed Launcher Label:** `Nix` (`Nix Nightly` for nightly builds)
+- **Repository:** [UZO-LIFE/Nix-Tube](https://github.com/UZO-LIFE/Nix-Tube)
 
-#### Which APK should I download?
+#### Product Flavors
+- **GitHub build:** includes the built-in updater and optional Discord Rich Presence integration.
+- **FOSS build:** excludes the built-in updater and Discord integration.
+- **Nightly build:** installs alongside the stable app as **Nix Nightly** with its own data directory and nightly purple icon badge.
 
-Each release has six APKs: three device types, each in a GitHub build and a FOSS build.
+#### Building from Source
+1. Open the project in Android Studio (JDK 17+ and Android SDK matching `compileSdk` in `app/build.gradle.kts`).
+2. Sync Gradle and select either the `github` or `foss` product flavor.
+3. Build using flavor-prefixed tasks, e.g. `./gradlew assembleGithubDebug` or `./gradlew assembleFossDebug`.
 
-| Your device | GitHub build | FOSS build |
-| :--- | :--- | :--- |
-| Most phones and tablets (64-bit, `arm64-v8a`) | `flow-arm64-v8a.apk` | `flow-foss-arm64-v8a.apk` |
-| Older 32-bit phones (`armeabi-v7a`) | `flow-armeabi-v7a.apk` | `flow-foss-armeabi-v7a.apk` |
-| Any device (universal, larger download) | `flow.apk` | `flow-foss.apk` |
-
-- **Not sure?** `flow-arm64-v8a.apk` works on almost every phone. `flow.apk` works on all of them.
-- **GitHub build:** updates itself from inside the app and supports Discord Rich Presence.
-- **FOSS build:** the same app without the built-in updater and the Discord integration. This is the build on IzzyOnDroid; update it through IzzyOnDroid or Obtainium.
-- `checksums.txt` in each release lists the SHA-256 of every APK.
-
-### Nightly Build
-> ⚠️ Nightly builds are unstable and may contain bugs. Use at your own risk.
-
-Flow Nightly is built from every commit to `main`. It installs next to the stable app as a separate app called **Flow Nightly**, keeps its own data, and updates itself to each new nightly from inside the app.
-
-<div align="center">
-  <a href="https://github.com/Flow-Tube/Flow/releases/tag/nightly"><picture><source media="(prefers-color-scheme: dark)" srcset="https://assets.flow-tube.org/v1/badges/pill/get-nightly-dark.svg"><img alt="Try the Nightly build" src="https://assets.flow-tube.org/v1/badges/pill/get-nightly-light.svg" height="60"></picture></a>
-</div>
-
-### Requirements 
-**Minimum Requirement:** Android 8.0+
 <a id="cert"></a>
-### Verifying Authenticity
-To ensure the authenticity of the APK and verify it has not been tampered with, you can check the signing certificate fingerprint using tools like [AppVerifier](https://github.com/soupslurpr/AppVerifier).
+### Upstream Flow References
+Nix-Tube is derived from **Flow** (`io.github.aedev.flow`). Upstream stable builds of Flow are published on [Flow-Tube/Flow](https://github.com/Flow-Tube/Flow) and [IzzyOnDroid](https://apt.izzysoft.de/packages/io.github.aedev.flow) with upstream release certificate fingerprint:
 
-**Release Certificate SHA-256 Fingerprint:**
 `43:22:29:4E:D4:CA:A2:D4:29:41:40:09:58:18:08:0F:FE:8A:CC:1F:BE:3C:DC:76:10:7D:F4:5C:52:86:BE:40`
 
 ---
 
 <a id="support--donations"></a>
-## 💰 Support Development
+## Support Upstream Flow Development
 
-Flow is a free and open-source project. As an independent developer without traditional banking access, keeping this project alive relies entirely on community support. 
-
-**The easiest way to support Flow is [Open Collective](https://opencollective.com/flow-tube)**, where every contribution and expense is public. Patreon is also available for card, PayPal or Apple Pay, monthly or as a one-time tip.
-
-<a href="https://opencollective.com/flow-tube"><picture><source media="(prefers-color-scheme: dark)" srcset="https://assets.flow-tube.org/v1/badges/pill/support-opencollective-dark.svg"><img alt="Support Flow on Open Collective" src="https://assets.flow-tube.org/v1/badges/pill/support-opencollective-light.svg" height="60"></picture></a>
-<a href="https://patreon.com/A_EDev"><picture><source media="(prefers-color-scheme: dark)" srcset="https://assets.flow-tube.org/v1/badges/pill/support-patreon-tonal-dark.svg"><img alt="Support Flow on Patreon" src="https://assets.flow-tube.org/v1/badges/pill/support-patreon-tonal-light.svg" height="60"></picture></a>
-
-<br>
-
-**Prefer to send Crypto directly?**
-If you already use crypto, you can send it directly to my wallets below:
+Original Flow development by **A-EDev** can be supported via [Open Collective](https://opencollective.com/flow-tube), [Patreon](https://patreon.com/A_EDev), or the upstream crypto addresses documented in the original repository:
 
 | Coin | Network | Address |
 | :--- | :--- | :--- |
@@ -208,64 +172,40 @@ If you already use crypto, you can send it directly to my wallets below:
 | **Solana** | SOL | `7b3SLgiVPb8qQUvERSPGRWoFoiGEDvkFuY98M1GEngug` |
 | **Monero** | XMR | `8AgaxZnpEvT8VXJpczpL7BQejwSEw97saJmKYqq4zKErbe9bkYSwUhJ813msPPbdYhF11oz4N7tfEj4Zi6k27fKD83ca1if` |
 
-*Your support helps me maintain the project and add amazing new features!*
-
 ---
 
-## 🙏 Acknowledgments
+<a id="acknowledgments"></a>
+## Acknowledgments
 
-Flow stands on the shoulders of giants. Special thanks to:
+Nix-Tube stands on the shoulders of **Flow** and the open-source projects it builds upon. Special thanks to:
 
-*   **[NewPipeExtractor](https://github.com/TeamNewPipe/NewPipeExtractor):** Where Flow's data extraction began, and the source of the relative-date word lists Flow still ships.
+*   **[Flow (A-EDev)](https://github.com/Flow-Tube/Flow):** The upstream Android YouTube & YouTube Music client, architecture, and `FlowNeuroEngine` recommendation system on which Nix-Tube is based.
+*   **[NewPipeExtractor](https://github.com/TeamNewPipe/NewPipeExtractor):** Where YouTube data extraction began, and the source of the relative-date word lists shipped by the app.
 *   **[NewPipe](https://github.com/TeamNewPipe/NewPipe):** For inspiration from their solid foundation for YouTube data handling.
-*   **[PipePipe](https://codeberg.org/NullPointerException/PipePipe):** For their SABR and InnerTube playback implementation, which guided Flow's YouTube streaming pipeline.
+*   **[PipePipe](https://codeberg.org/NullPointerException/PipePipe):** For their SABR and InnerTube playback implementation, which guided the YouTube streaming pipeline.
 *   **[PipePipe Developer Docs](https://priveetee.github.io/Docs-PipePipe/):** For their reference documentation on SABR, BotGuard/PoToken attestation, and InnerTube extraction internals.
-*   **[MetroList](https://github.com/MetrolistGroup/Metrolist):** Inspiration for the Hybrid Music fetching approach, Lyrics handling and some icons design references.
-*   **[LibreTube](https://github.com/LibreTube/LibreTube):** Inspiration for SponsorBlock and DeArrow handling and some icons design references.
+*   **[MetroList](https://github.com/MetrolistGroup/Metrolist):** Inspiration for the Hybrid Music fetching approach, Lyrics handling and some icon design references.
+*   **[LibreTube](https://github.com/LibreTube/LibreTube):** Inspiration for SponsorBlock and DeArrow handling and some icon design references.
 *   **[ExoPlayer](https://github.com/google/ExoPlayer):** The gold standard for Android media playback.
-*   **[Jetpack Compose](https://developer.android.com/jetpack/compose):** For enabling the beautiful, modern UI.
+*   **[Jetpack Compose](https://developer.android.com/jetpack/compose):** For enabling the modern UI.
 *   **[Material Design 3](https://m3.material.io/):** For the design system and guidelines.
 
 ---
 
-<div align="center">
-
 <a id="translate"></a>
 ## Translations
-Help translate Flow into your language! 
 
-<a href="https://hosted.weblate.org/engage/flow/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://assets.flow-tube.org/v1/badges/pill/translate-dark.svg"><img alt="Help translate on Weblate" src="https://assets.flow-tube.org/v1/badges/pill/translate-light.svg" height="60"></picture></a>
-
-[![Translation status](https://hosted.weblate.org/widget/flow/strings/horizontal-auto.svg)](https://hosted.weblate.org/engage/flow/)
-</div>
+Upstream Flow translations are coordinated on [Weblate](https://hosted.weblate.org/engage/flow/).
 
 ---
 
-## 📄 License & Copyright
+## License & Copyright
 
-**Flow** is Free Software: You can use, study, share, and improve it at your will.
+**Nix-Tube** (based on **Flow**) is Free Software: You can use, study, share, and improve it at your will.
+
 It is distributed under the **GNU General Public License v3 (GPLv3)**.
 
-**Copyright © 2025-2026 A-EDev**
+**Upstream Copyright © 2025-2026 A-EDev**
 
-> 🚨 **For Developers:**
-> This license requires that any project using Flow's source code (including the `FlowNeuroEngine` algorithm) must also be **Open Source** under the GPLv3 license. You may not use this code in a proprietary or closed-source application.
-
----
-
-## Star History
-
-<a href="https://github.com/Flow-Tube/Flow/stargazers">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://assets.flow-tube.org/v1/stars/stars-flow-android-dark.svg">
-    <img alt="Star history of Flow for Android" src="https://assets.flow-tube.org/v1/stars/stars-flow-android-light.svg" width="100%">
-  </picture>
-</a>
-
----
-
-<div align="center">
-  <a href="https://github.com/Flow-Tube"><picture><source media="(prefers-color-scheme: dark)" srcset="https://assets.flow-tube.org/v1/badges/pill/part-of-flow-dark.svg"><img alt="Part of the Flow ecosystem" src="https://assets.flow-tube.org/v1/badges/pill/part-of-flow-light.svg" height="60"></picture></a>
-  <br><br>
-  <sub>Made with ❤️ by A-EDev</sub>
-</div>
+> **For Developers:**
+> This license requires that any project using this source code (including the `FlowNeuroEngine` algorithm) must also be **Open Source** under the GPLv3 license. You may not use this code in a proprietary or closed-source application.

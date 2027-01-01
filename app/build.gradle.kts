@@ -51,25 +51,28 @@ fun translatedLocaleTags(): List<String> =
         .sorted()
 
 android {
-    namespace = "io.github.aedev.flow"
+    namespace = "io.github.uzolife.nix_tube"
     compileSdk {
         version = release(37) { minorApiLevel = 1 }
     }
 
     defaultConfig {
-        applicationId = "io.github.aedev.flow"
+        applicationId = "io.github.uzolife.nix_tube"
         minSdk = 26
         targetSdk = 36
         versionCode = 20
         versionName = "3.0.5"
 
         buildConfigField("int", "NIGHTLY_RUN", "0")
+        // Separate from UPDATER_ENABLED (which also gates Discord RPC and github-flavor features):
+        // keeps inherited Flow-Tube update endpoints disabled until Nix-Tube release hosting exists.
+        buildConfigField("Boolean", "IN_APP_UPDATER_CONFIGURED", "false")
         buildConfigField("String", "APP_LANGUAGE_TAGS", "\"${(listOf("en") + translatedLocaleTags()).joinToString(",")}\"")
         // Last.fm keys come from the CI secrets; builds without them ask the viewer for their own key.
         buildConfigField("String", "LASTFM_API_KEY", "\"${secretValue("lastfmApiKey", "lastfm.apiKey", "LASTFM_API_KEY")}\"")
         buildConfigField("String", "LASTFM_API_SECRET", "\"${secretValue("lastfmApiSecret", "lastfm.apiSecret", "LASTFM_API_SECRET")}\"")
 
-        testInstrumentationRunner = "io.github.aedev.flow.HiltTestRunner"
+        testInstrumentationRunner = "io.github.uzolife.nix_tube.HiltTestRunner"
         vectorDrawables {
             useSupportLibrary = true
         }

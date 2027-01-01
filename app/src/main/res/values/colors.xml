@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="ic_launcher_background">#0F0F0F</color>
+    <color name="ic_launcher_background">#080808</color>
     <color name="flow_primary">#6200EE</color>
     <color name="flow_primary_variant">#3700B3</color>
     <color name="flow_secondary">#03DAC6</color>
-    <color name="flow_red">#FF0000</color>
+    <color name="flow_red">#F20D19</color>
 
     <!-- App icon variant backgrounds -->
     <color name="icon_bg_amoled">#000000</color>
@@ -13,33 +13,33 @@
     <color name="icon_bg_dynamic">#2D2D2D</color>
     <color name="icon_bg_flow_light">#FFFFFF</color>
     <color name="icon_bg_flow_play">#FFFFFF</color>
-    <color name="icon_bg_material_sky">#D7E3FF</color>
-    <color name="icon_bg_material_mint">#C7E8D4</color>
-    <color name="icon_bg_expressive_scallop">#FFDAD4</color>
-    <color name="icon_bg_expressive_segmented">#EB0000</color>
-    <color name="icon_bg_expressive_play">#2B1613</color>
-    <color name="icon_bg_expressive_sky">#D7E3FF</color>
-    <color name="icon_bg_expressive_mint">#C7E8D4</color>
-    <color name="icon_bg_expressive_cookie">#000000</color>
-    <color name="icon_bg_expressive_oval">#EB0000</color>
-    <color name="icon_bg_expressive_pill">#FFF8F6</color>
-    <color name="icon_bg_clapper">#0C0C0D</color>
-    <color name="icon_bg_clapper_dark">#0C0C0D</color>
-    <color name="icon_bg_neon">#030106</color>
-    <color name="icon_bg_aurora">#06000C</color>
-    <color name="icon_bg_mallow">#FFC4D6</color>
-    <color name="icon_bg_wafer">#BFE8D4</color>
-    <color name="icon_bg_baklava">#6E1433</color>
-    <color name="icon_bg_gummy">#FFE58A</color>
-    <color name="icon_bg_donut">#8FE0D2</color>
-    <color name="icon_bg_cane">#0E5A45</color>
-    <color name="icon_bg_telly">#11665F</color>
-    <color name="icon_bg_mixtape">#FFC83D</color>
-    <color name="icon_bg_bauhaus">#F4E8D0</color>
-    <color name="icon_bg_tide">#FF7A59</color>
+    <color name="icon_bg_material_sky">#DCE8FF</color>
+    <color name="icon_bg_material_mint">#D7F5E7</color>
+    <color name="icon_bg_expressive_scallop">#FFFFFF</color>
+    <color name="icon_bg_expressive_segmented">#F4E9E2</color>
+    <color name="icon_bg_expressive_play">#FFE08A</color>
+    <color name="icon_bg_expressive_sky">#DCEBFF</color>
+    <color name="icon_bg_expressive_mint">#D8F4E5</color>
+    <color name="icon_bg_expressive_cookie">#241A2A</color>
+    <color name="icon_bg_expressive_oval">#FFFFFF</color>
+    <color name="icon_bg_expressive_pill">#FFFFFF</color>
+    <color name="icon_bg_clapper">#F1F1F1</color>
+    <color name="icon_bg_clapper_dark">#171719</color>
+    <color name="icon_bg_neon">#111322</color>
+    <color name="icon_bg_aurora">#17223B</color>
+    <color name="icon_bg_mallow">#F5D8E7</color>
+    <color name="icon_bg_wafer">#E8CDA7</color>
+    <color name="icon_bg_baklava">#D5A35C</color>
+    <color name="icon_bg_gummy">#E7F2FA</color>
+    <color name="icon_bg_donut">#F8D9E7</color>
+    <color name="icon_bg_cane">#F8F3EF</color>
+    <color name="icon_bg_telly">#1B1D24</color>
+    <color name="icon_bg_mixtape">#D8D5D0</color>
+    <color name="icon_bg_bauhaus">#F3E9D5</color>
+    <color name="icon_bg_tide">#D7F0F2</color>
     <color name="splash_background">#FFFFFF</color>
     <color name="splash_background_light">#FFFFFF</color>
-    <color name="splash_background_dark">#0F0F0F</color>
+    <color name="splash_background_dark">#080808</color>
     <color name="splash_background_black">#000000</color>
 </resources>
 

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Flow</string>
+    <string name="app_name">Nix-Tube</string>
     <string name="subscriptions_search_placeholder">搜尋訂閱 …</string>
     <string name="subscriptions_sort_label">排序頻道</string>
     <string name="subscriptions_sort_default">預設</string>
@@ -405,7 +405,7 @@
     <string name="channel_links">連結</string>
     <string name="artist">藝術家，歌手</string>
     <string name="playlist">播放清單</string>
-    <string name="app_name_uppercase">FLOW</string>
+    <string name="app_name_uppercase">NIX-TUBE</string>
     <string name="notification_badge_9_plus">9 +</string>
     <string name="personalized_feed">你嘅個人化資訊提供</string>
     <plurals name="videos_curated_template">
@@ -1765,9 +1765,9 @@
     <string name="about_creator">創造者</string>
     <string name="about_creator_name">A-EDev</string>
     <string name="about_website">網站</string>
-    <string name="about_website_address">流管 . org</string>
+    <string name="about_website_address">flow-tube.org (upstream Flow)</string>
     <string name="about_reddit">Reddit</string>
-    <string name="about_reddit_subtitle">r/Flow_Official</string>
+    <string name="about_reddit_subtitle">r/Flow_Official (upstream Flow)</string>
     <string name="github_subtitle">源碼同問題</string>
     <string name="newpipe_extractor_title">NewPipe Extractor</string>
     <string name="newpipe_extractor_subtitle">核心提取庫</string>

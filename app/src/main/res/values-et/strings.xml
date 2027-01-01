@@ -51,7 +51,7 @@
     <string name="kbps">kbps</string>
     <string name="filter_discover">Otsi ja avasta</string>
     <string name="filter_popular">Populaarsed</string>
-    <string name="app_name">Flow</string>
+    <string name="app_name">Nix-Tube</string>
     <string name="library_manage_data_subtitle">Kustuta puhverdatud andmed ja ajalugu</string>
     <string name="empty_description">Kirjeldust pole saadaval</string>
     <string name="clear_all">Eemalda kõik</string>
@@ -113,7 +113,7 @@
     <string name="chapters">Peatükid</string>
     <string name="artist">Esitaja</string>
     <string name="playlist">Esitusloend</string>
-    <string name="app_name_uppercase">FLOW</string>
+    <string name="app_name_uppercase">NIX-TUBE</string>
     <string name="notification_badge_9_plus">9+</string>
     <string name="liked_music">Meeldivaks märgitud muusika</string>
     <string name="liked_videos">Meeldivaks märgitud videod</string>
@@ -1835,9 +1835,9 @@
     <string name="about_creator">Looja</string>
     <string name="about_creator_name">A-EDev</string>
     <string name="about_website">Veebisait</string>
-    <string name="about_website_address">flow-tube.org</string>
+    <string name="about_website_address">flow-tube.org (upstream Flow)</string>
     <string name="about_reddit">Reddit</string>
-    <string name="about_reddit_subtitle">r/Flow_Official</string>
+    <string name="about_reddit_subtitle">r/Flow_Official (upstream Flow)</string>
     <string name="github_subtitle">Lähtekood ja probleemid</string>
     <string name="newpipe_extractor_title">NewPipe Extractor</string>
     <string name="newpipe_extractor_subtitle">Tuuma ekstraheerimise raamatukogu</string>

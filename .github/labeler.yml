@@ -1,30 +1,31 @@
 player:
   - changed-files:
       - any-glob-to-any-file:
-          - 'app/src/main/java/io/github/aedev/flow/player/**'
-          - 'app/src/main/java/io/github/aedev/flow/service/**'
+          - 'app/src/main/java/io/github/uzolife/nix_tube/player/**'
+          - 'app/src/main/java/io/github/uzolife/nix_tube/service/**'
 
 ui:
   - changed-files:
       - any-glob-to-any-file:
-          - 'app/src/main/java/io/github/aedev/flow/ui/**'
+          - 'app/src/main/java/io/github/uzolife/nix_tube/ui/**'
           - 'app/src/main/res/values/themes.xml'
 
 algorithm:
   - changed-files:
       - any-glob-to-any-file:
-          - 'app/src/main/java/io/github/aedev/flow/data/recommendation/**'
+          - 'app/src/main/java/io/github/uzolife/nix_tube/data/recommendation/**'
 
 sync:
   - changed-files:
       - any-glob-to-any-file:
-          - 'app/src/main/java/io/github/aedev/flow/sync/**'
+          - 'app/src/main/java/io/github/uzolife/nix_tube/sync/**'
+          - 'app/src/main/java/io/github/uzolife/nix_tube/sync2/**'
 
 extraction:
   - changed-files:
       - any-glob-to-any-file:
-          - 'app/src/main/java/io/github/aedev/flow/innertube/**'
-          - 'app/src/main/java/io/github/aedev/flow/network/**'
+          - 'app/src/main/java/io/github/uzolife/nix_tube/innertube/**'
+          - 'app/src/main/java/io/github/uzolife/nix_tube/network/**'
 
 localization:
   - changed-files:
