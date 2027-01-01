@@ -157,7 +157,7 @@ jobs:
         run: chmod +x gradlew
 
       - name: Run Android Lint
-        run: ./gradlew :app:lintGithubDebug :app:lintFossDebug --build-cache --stacktrace
+        run: ./gradlew :app:lintGithubDebug :app:lintFossDebug --no-parallel --max-workers=1 --build-cache --stacktrace
 
       - name: Upload lint reports
         if: ${{ always() }}
@@ -270,7 +270,7 @@ jobs:
 
             badging=$("$aapt2" dump badging "$apk")
             pkg_line=$(printf '%s\n' "$badging" | grep -m1 '^package: ' || true)
-            pkg=$(printf '%s\n' "$pkg_line" | sed -n "s/.*name='\([^']*\)'.*/\1/p")
+            pkg=$(printf '%s\n' "$pkg_line" | sed -n "s/^package: name='\([^']*\)'.*/\1/p")
             code=$(printf '%s\n' "$pkg_line" | sed -n "s/.*versionCode='\([^']*\)'.*/\1/p")
             ver=$(printf '%s\n' "$pkg_line" | sed -n "s/.*versionName='\([^']*\)'.*/\1/p")
 
@@ -286,8 +286,9 @@ jobs:
 
             if (( verify_rc == 0 )); then
               cert=$(printf '%s\n' "$verify_out" | grep -m1 'certificate SHA-256 digest' | awk '{print $NF}' || true)
-              sign_state="Valid signature — unexpectedly signed (SHA-256: \`${cert:-unknown}\`)"
-              echo "::warning::$base has a valid signature (SHA-256: ${cert:-unknown}), which is unexpected for an unsigned CI build."
+              sign_state="Unexpected valid signature (SHA-256: \`${cert:-unknown}\`)"
+              echo "::error::$base has a valid signature (SHA-256: ${cert:-unknown}), which is unexpected for an unsigned CI build."
+              status=1
             else
               set +e
               sig_reason=$(python3 - "$apk" "$verify_rc" "$verify_out" <<'PYEOF'
