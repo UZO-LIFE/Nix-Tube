@@ -205,7 +205,39 @@ jobs:
                 echo "::error::$base does not have a valid APK signature."
                 return 1
               fi
-              if ! actual_certificate="$(awk -F': ' '/Signer #[0-9]+ certificate SHA-256 digest:/ { digest=tolower($2); gsub(/:/, "", digest); count++ } END { if (count != 1) exit 1; print digest }' <<< "$signature_info")"; then
+              if ! actual_certificate="$(awk '
+                /^[[:space:]]*(Signer #[0-9]+ certificate SHA-256 digest:|V[0-9]+([.][0-9]+)* Signer: certificate SHA-256 digest:)/ {
+                  count++
+                  digest = $0
+                  sub(/^[[:space:]]*/, "", digest)
+                  sub(/^(Signer #[0-9]+ certificate SHA-256 digest:|V[0-9]+([.][0-9]+)* Signer: certificate SHA-256 digest:)[[:space:]]*/, "", digest)
+                  sub(/[[:space:]]*$/, "", digest)
+
+                  normalized = ""
+                  hex_count = 0
+                  valid = 1
+                  for (i = 1; i <= length(digest); i++) {
+                    character = substr(digest, i, 1)
+                    if (character == ":") {
+                      if (hex_count == 0 || hex_count % 2 != 0 || i == length(digest) || substr(digest, i + 1, 1) == ":") {
+                        valid = 0
+                      }
+                    } else if (character ~ /^[[:xdigit:]]$/) {
+                      normalized = normalized tolower(character)
+                      hex_count++
+                    } else {
+                      valid = 0
+                    }
+                  }
+                  if (hex_count != 64) valid = 0
+                  if (valid) actual = normalized
+                  else invalid = 1
+                }
+                END {
+                  if (count != 1 || invalid) exit 1
+                  print actual
+                }
+              ' <<< "$signature_info")"; then
                 echo "::error::Could not identify a unique signing certificate in $base."
                 return 1
               fi
